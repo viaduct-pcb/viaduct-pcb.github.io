@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viaduct: PCB design for Claude Code</title>
+<meta name="description" content="Describe a circuit board in plain English. Viaduct, a Claude Code plugin, designs it in KiCad and hands you Gerbers, BOM and pick-and-place files ready to order.">
+<meta property="og:title" content="Viaduct: PCB design for Claude Code">
+<meta property="og:description" content="Describe a circuit board in plain English. Viaduct, a Claude Code plugin, designs it in KiCad and hands you Gerbers, BOM and pick-and-place files ready to order.">
+<meta property="og:image" content="https://viaduct-pcb.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css?v=e5c9f6da">
+<script>(function(d){var p;try{p=localStorage.getItem("viaduct-scene")}catch(e){}
+if(["day","sunset","night"].indexOf(p)<0){var t=new Date(),h=t.getHours()+t.getMinutes()/60;p=h>=6&&h<16.5?"day":h>=16.5&&h<19?"sunset":"night"}
+d.setAttribute("data-phase",p);})(document.documentElement)</script>
+</head>
+<body class="has-scene">
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce">Viaduct V3.1.2 is out: Releases stop on a failed plugin check. <a class="arr" href="index.html#changelog">See the changelog</a></div>
+<header class="nav"><div class="container">
+<a class="brand" href="index.html" aria-label="Viaduct, home"><img src="logo.svg" alt="" width="24" height="24"><b>Viaduct</b></a>
+<nav class="links" aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#examples">Examples</a><a href="docs/getting-started.html">Docs</a><a href="index.html#changelog">Changelog</a><a href="usage.html">Usage</a></nav>
+<div class="nav-end">
+<a class="btn sm ghost arr gh" href="https://github.com/virajrungta/viaduct"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+<a class="btn sm arr" href="index.html#install"><span class="claude-chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>Install</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="menu-panel" aria-label="Menu"><a href="index.html#how">How it works</a><a href="index.html#examples">Examples</a><a href="docs/getting-started.html">Docs</a><a href="index.html#changelog">Changelog</a><a href="usage.html">Usage</a><a href="index.html#install">Install</a><a href="https://github.com/virajrungta/viaduct">GitHub</a></nav></details>
+</div>
+</div></header>
+<main id="main">
+<!-- hero: Stripe's headline and ribbon, Mercor's link list -->
+<section class="hero">
+<div class="ribbon" aria-hidden="true"><canvas data-silk></canvas></div>
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="ticker"><i class="live" aria-hidden="true"></i><b>280+ people</b> have added Viaduct to Claude Code<span class="sep">·</span><b>78</b> in the last 7 days</p>
+<h1 class="h1">PCB design for Claude Code. <span class="run">Describe a board in plain English, and get a checked KiCad project with the Gerbers, BOM and pick-and-place a factory needs.</span></h1>
+<div class="actions">
+<a class="btn arr" href="#install"><span class="claude-chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>Install for Claude Code</a>
+<a class="btn ghost gh" href="https://github.com/virajrungta/viaduct"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Star on GitHub</a>
+</div>
+</div>
+<nav class="hero-list" aria-label="What Viaduct does">
+<a href="#product"><b>Design a board</b><span>An idea to manufacturing files, in one command</span></a>
+<a href="#product"><b>Review a board</b><span>Any KiCad project, a prioritized list of fixes</span></a>
+<a href="docs/how-it-works.html"><b>Ask a question</b><span>Feedback on a schematic, a board or Gerbers</span></a>
+<a href="#install"><b>Export fab files</b><span>Gerbers, BOM, pick-and-place and a checklist</span></a>
+</nav>
+</div>
+</section>
+
+<!-- the logo row -->
+<div class="logos" aria-label="Works with">
+<div class="container">
+<span class="lg-claude"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</span>
+<span class="lg-kicad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4668 7.3039c-.472.0238-.8477.4142-.8477.8906 0 .4918.3994.8906.8926.8906.4933 0 .8926-.3988.8926-.8906 0-.4918-.3993-.8906-.8926-.8906-.0154 0-.0297-.0008-.0449 0zM.25 8.0109c-.1394 0-.25.1214-.25.254v8.1777c0 .1325.1106.2539.25.2539h8.5215c.1394 0 .248-.1214.248-.254V8.2649c0-.1327-.1083-.2539-.248-.2539h-.2598c.011.0595.0176.121.0176.1836 0 .0605-.0054.1201-.0156.1777h.1445v7.963H.3613v-7.963h6.1485a1.0179 1.0179 0 0 1-.0157-.1777c0-.0628.0066-.1238.0176-.1836zm.2617.5117v7.664h7.9961v-7.664h-.0332a1.025 1.025 0 0 1-.4883.5703.8482.8482 0 0 1-.4746.1426.8483.8483 0 0 1-.4746-.1426 1.025 1.025 0 0 1-.4883-.5703zm21.5606.252c.0966.1084.1562.2266.1797.3555.0116.0615.0175.1992.0175.4101v1.664c-.2753-.2606-.6554-.3906-1.1386-.3906-.3662 0-.6896.1007-.9707.3028-.5946.4276-.8926 1.2249-.8926 2.3906 0 .3515.0469.67.1406.957.1347.41.3487.7335.6387.9707.3075.252.669.379 1.0879.379.495 0 .9034-.1574 1.2226-.4708v.373H24c-.1347-.1492-.2012-.4072-.2012-.7733v-6.168Zm-9.6328.2988c-.785 0-1.463.2873-2.0372.8613-.6209.621-.9316 1.4593-.9316 2.5137 0 .9402.253 1.7238.7598 2.3535.5447.6795 1.2746 1.0196 2.1914 1.0196.577 0 1.0987-.131 1.5644-.3946.2636-.1494.414-.22.4492-.211l-.7304-1.1952c-.3456.3807-.7404.5703-1.1856.5703-.249 0-.4834-.0782-.703-.2363-.4717-.3398-.7071-.9749-.7071-1.9063 0-.328.0322-.628.0996-.9004.205-.8318.6447-1.248 1.3183-1.248.4306 0 .7755.1641 1.0332.4922l.7872-1.1426c-.085-.009-.1964-.0508-.334-.127-.536-.2987-1.0617-.4492-1.5742-.4492zM.5605 9.175H2.625c-.164.164-.2461.4474-.246.8515v1.6133l1.2616-1.5957c.2578-.325.3867-.5674.3867-.7285 0-.0585-.0088-.1054-.0234-.1406h2.2012c-.167.0937-.375.2901-.627.5918-.0673.079-.1856.2247-.3554.4355L3.5703 12.259l1.9727 2.7148c.12.164.2725.3497.457.5547.0498.0527.1211.1144.2148.1875H3.957a.7156.7156 0 0 0 .0254-.1797c0-.1611-.1114-.3946-.334-.6992L2.379 13.1066v1.754c0 .407.082.6914.2461.8554H.5605c.1143-.1142.1866-.2442.2188-.3906.0175-.082.0273-.2355.0273-.461v-4.8379c0-.2255-.0098-.3789-.0273-.4609-.0322-.1464-.1045-.2764-.2188-.3906zm16.2032 1.6386c-.2373 0-.4561.0195-.6582.0605l-.5977.1504c-.2812.0703-.4717.1055-.5683.1055l.4355 1.0488c.41-.2167.8019-.3242 1.1738-.3242.4364 0 .6543.2511.6543.752-.2167-.0116-.3691-.0176-.457-.0176-.618 0-1.0987.083-1.4414.25-.5946.29-.8906.7384-.8906 1.3476 0 .2666.0469.506.1406.7168.1318.2959.3409.5244.6308.6856.2754.1522.5831.2276.92.2246.4745-.006.8623-.1632 1.164-.4707v.373h1.6387c-.0996-.1083-.1621-.2276-.1855-.3594-.0117-.0644-.0176-.2031-.0176-.414V12.794c0-.4305-.0587-.791-.1758-1.084-.2402-.5974-.8284-.8964-1.7656-.8964zm-10.211.0957h1.7266v4.0332c0 .211.0059.3497.0176.4141.0234.1318.086.251.1855.3594H6.5488c.0996-.1083.1602-.2276.1836-.3594.0117-.0644.0176-.2032.0176-.414V11.675c0-.2109-.0059-.3467-.0176-.4082-.0234-.1289-.083-.249-.1797-.3574zM21.623 11.929c.2373 0 .4532.082.6465.246v2.1934c-.2284.1845-.4668.2754-.7129.2754-.4715 0-.707-.4025-.707-1.211 0-1.0016.258-1.5038.7734-1.5038zm-4.793 1.6484c.123 0 .2403.009.3516.0293v.7617c-.1464.252-.38.377-.6992.377-.1728 0-.3154-.046-.4297-.1367-.126-.0996-.1894-.2315-.1894-.3985 0-.2226.1114-.3906.334-.502.1757-.0878.3867-.1308.6328-.1308z"/></svg>KiCad 9</span>
+<span class="word lg-jlc">JLCPCB</span>
+<span class="word lg-pcbway">PCBWay</span>
+<span class="word lg-osh">OSH Park</span>
+<span class="lg-apple"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</span>
+<span class="lg-windows"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Windows</span>
+</div>
+</div>
+
+<!-- product bento -->
+<section class="section" id="product">
+<div class="container">
+<h2 class="h2">The steps a PCB designer takes, in order. <span class="run">Claude does the engineering. The bundled kipcb engine does the KiCad work, and every step leaves a normal KiCad 9 project.</span></h2>
+<div class="bento">
+<article class="card w2">
+<div class="card-head"><h3>Describe a board, get one you can order</h3><a class="plus" href="docs/getting-started.html" aria-label="Getting started"></a></div>
+<div class="viz split-viz">
+<div class="win">
+<div class="win-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="d">$</span> kipcb run examples/c3_sensor.json
+
+<span class="g">READY TO ORDER</span>: ESP32-C3 sensor node
+<span class="k">Board </span> 58 x 43 mm, 2 layers, 20 parts
+<span class="k">Checks</span> ERC ok, DRC ok, parity ok
+<span class="k">Fab   </span> <span class="s">gerbers.zip  bom.csv  cpl.csv</span>
+<span class="k">Time  </span> <span class="d">total 19s</span></pre>
+</div>
+<img class="board-img" src="img/boards/c3-blocks.webp" alt="The ESP32-C3 sensor node that command produced" width="1200" height="890" loading="lazy">
+</div>
+</article>
+<article class="card">
+<div class="card-head"><h3>Every pin, checked</h3><a class="plus" href="docs/how-it-works.html" aria-label="How it works"></a></div>
+<div class="viz">
+<div class="sheet"><img src="img/c3_sensor_schematic.jpg" alt="The schematic Viaduct drew for the ESP32-C3 sensor node" width="1600" height="1131" loading="lazy"></div>
+</div>
+<p class="card-note">Every pin is on a net or marked unused. ERC clean, grouped by function, editable in KiCad.</p>
+</article>
+<article class="card">
+<div class="card-head"><h3>2, 4 or 6 layers, or Auto</h3><a class="plus" href="docs/how-it-works.html" aria-label="How it works"></a></div>
+<div class="viz">
+<div class="stack" aria-label="Four-layer stackup">
+<div><span>F.Cu</span><i class="sig"></i></div><div><span></span><i class="fr"></i></div>
+<div><span>In1.Cu</span><i></i><em>GND</em></div><div><span></span><i class="fr"></i></div>
+<div><span>In2.Cu</span><i class="pwr"></i><em>3V3</em></div><div><span></span><i class="fr"></i></div>
+<div><span>B.Cu</span><i class="sig"></i></div>
+</div>
+</div>
+<p class="card-note">On Auto it compares your design with real routed boards, picks the layer count, and tells you why.</p>
+</article>
+<article class="card">
+<div class="card-head"><h3>Real parts, live stock</h3><a class="plus" href="docs/how-it-works.html" aria-label="How it works"></a></div>
+<div class="viz">
+<div class="chips"><i>USB-C</i><i>3.3 V LDO</i><i>LiPo charging</i><i>ESP32-C3</i><i>RP2040</i><i>ATmega</i><i>WS2812B</i><i>Buttons</i><i>I²C sensors</i><i>SWD header</i></div>
+</div>
+<p class="card-note">JLCPCB part numbers for over 250 resistor and capacitor values and about 80 named parts, with a warning when one is out of stock.</p>
+</article>
+<article class="card">
+<div class="card-head"><h3>Checks before you order</h3><a class="plus" href="docs/troubleshooting.html" aria-label="Troubleshooting"></a></div>
+<div class="viz">
+<ul class="checks">
+<li><b>ERC</b><span class="ok">ok</span></li>
+<li><b>DRC</b><span class="ok">ok</span></li>
+<li><b>Parity</b><span class="ok">ok</span></li>
+<li><b>Noise</b><span>13 pass · 3 warn · 0 fail</span></li>
+<li><b>Power</b><span>AMS1117 0.62 W of about 1.0 W</span></li>
+</ul>
+</div>
+<p class="card-note">Electrical, noise and power checks, with each regulator's heat compared with what its package can take.</p>
+</article>
+<article class="card w3">
+<div class="card-head"><h3>The files a factory takes</h3><a class="plus" href="#install" aria-label="Install"></a></div>
+<div class="viz fab-viz">
+<div class="win files">
+<div class="win-bar"><i></i><i></i><i></i><span>c3_sensor / fab</span></div>
+<table>
+<tr><th>Name</th><th>What it is</th><th>For</th></tr>
+<tr><td><code>c3_sensor-gerbers.zip</code></td><td>Gerbers and drill files</td><td>Board fabrication</td></tr>
+<tr><td><code>c3_sensor-bom.csv</code></td><td>Bill of materials with LCSC numbers</td><td>Assembly</td></tr>
+<tr><td><code>c3_sensor-cpl.csv</code></td><td>Pick-and-place, in JLCPCB's format</td><td>Assembly</td></tr>
+</table>
+</div>
+<p class="fab-note">Plus an ordering checklist and a cost estimate. Set your board house to JLCPCB, PCBWay, OSH Park or another, and the formats and design rules follow.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Mercor's photo with numbers on it, on a QuantTrain scene -->
+<section class="photo-band" aria-label="Viaduct in numbers">
+<img class="bg" data-scene="band" alt="" loading="lazy">
+<div class="container">
+<h2 class="h2">Used by 280+ people, and counting.</h2>
+<dl class="band-stats">
+<div><dt>280+</dt><dd>people have added Viaduct</dd></div>
+<div><dt>78</dt><dd>new in the last 7 days</dd></div>
+<div><dt>43</dt><dd>verified circuit blocks</dd></div>
+<div><dt>34</dt><dd>releases since launch</dd></div>
+</dl>
+<div class="scene-switch" role="group" aria-label="Scene: day, sunset or night">
+<button type="button" data-phase="day" aria-pressed="false">Day</button>
+<button type="button" data-phase="sunset" aria-pressed="false">Sunset</button>
+<button type="button" data-phase="night" aria-pressed="false">Night</button>
+</div>
+</div>
+</section>
+
+<!-- Stripe's customer stories, as example boards -->
+<section class="section" id="examples">
+<div class="container">
+<div class="two">
+<h2 class="h2">Boards it designed, start to finish. <span class="run">Each one started as a written description.</span></h2>
+<p class="side">Every board below is real Viaduct output from the plugin's test runs, ready to open in KiCad or send to a board house.</p>
+</div>
+<div class="stories">
+<a class="story" href="docs/getting-started.html">
+<div class="pic"><img class="bg" src="img/bg/golden_rice_day.webp" alt="" loading="lazy"><img class="board" src="img/boards/rp2040.webp" alt="RP2040 climate logger board" loading="lazy" width="1200" height="829"><b>RP2040</b></div>
+<p>A 44-part climate logger with USB-C, flash, a crystal and a sensor.</p><span class="more">See the guide</span>
+</a>
+<a class="story" href="docs/how-it-works.html">
+<div class="pic"><img class="bg" src="img/bg/shotengai_dusk.webp" alt="" loading="lazy"><img class="board" src="img/boards/c3-4layer.webp" alt="ESP32-C3 sensor node on four layers" loading="lazy" width="1200" height="875"><b>ESP32-C3 · 4L</b></div>
+<p>A sensor node on four layers, with inner ground and 3.3 V planes.</p><span class="more">How layers are chosen</span>
+</a>
+<a class="story" href="docs/how-it-works.html">
+<div class="pic"><img class="bg" src="img/bg/lake_shore_dusk.webp" alt="" loading="lazy"><img class="board" src="img/boards/c3-blocks.webp" alt="ESP32-C3 sensor node built from blocks" loading="lazy" width="1200" height="890"><b>ESP32-C3 · blocks</b></div>
+<p>Built from verified blocks: USB-C data, an LDO, the Wi-Fi module and an LED.</p><span class="more">How blocks work</span>
+</a>
+<a class="story" href="docs/cli.html">
+<div class="pic"><img class="bg" src="img/bg/maple_path_day.webp" alt="" loading="lazy"><img class="board" src="img/boards/blinker.webp" alt="USB-C ATtiny85 LED blinker board" loading="lazy" width="1200" height="880"><b>ATtiny85</b></div>
+<p>The smallest example: a 10-part USB-C LED blinker, 30 × 22 mm.</p><span class="more">Run it yourself</span>
+</a>
+</div>
+
+<!-- Mercor's leaderboard rows -->
+<div class="board-table" role="table" aria-label="Time from description to manufacturing files">
+<div class="bt-head" role="row"><span role="columnheader">Board</span><span role="columnheader">Time to files</span></div>
+<div class="bt-row" role="row" style="--w:100%"><span role="cell"><b>RP2040 climate logger</b><small>57 × 41 mm · 2 layers · 44 parts</small></span><span role="cell"><i></i><code>5 min 46 s</code></span></div>
+<div class="bt-row" role="row" style="--w:6.1%"><span role="cell"><b>ESP32-C3 sensor, 4 layers</b><small>60 × 42 mm · 4 layers</small></span><span role="cell"><i></i><code>21 s</code></span></div>
+<div class="bt-row" role="row" style="--w:6.1%"><span role="cell"><b>ESP32-C3 from blocks</b><small>58 × 43 mm · 2 layers</small></span><span role="cell"><i></i><code>21 s</code></span></div>
+<div class="bt-row" role="row" style="--w:4.9%"><span role="cell"><b>USB-C ATtiny85 blinker</b><small>30 × 22 mm · 2 layers · 10 parts</small></span><span role="cell"><i></i><code>17 s</code></span></div>
+</div>
+<p class="fine">Total time from description to manufacturing files, from the latest test run.</p>
+</div>
+</section>
+
+<!-- Stripe's dark developer section -->
+<section class="dev" id="install">
+<div class="container">
+<div class="two">
+<div>
+<h2 class="h2">Built on KiCad, not around it. <span class="run">A small JSON design spec sits between Claude and the engine. Everything else is generated from it, and you can open any of it.</span></h2>
+<div class="actions"><a class="btn arr" href="docs/getting-started.html">Read the docs</a><a class="btn dark" href="https://github.com/virajrungta/viaduct">View on GitHub</a></div>
+</div>
+<div>
+<div class="code os-box">
+<div class="tabs" role="tablist" aria-label="Your computer"><button type="button" role="tab" data-os="mac" aria-selected="true">macOS</button><button type="button" role="tab" data-os="win" aria-selected="false">Windows</button></div>
+<div class="os-pane" data-os="mac">
+<p class="step">1. KiCad 9 and Java, with Homebrew</p>
+<div class="copy"><span class="pr">$</span><code id="m0">brew install --cask kicad temurin</code><button type="button" data-for="m0">Copy</button></div>
+<p class="step">2. Viaduct, in Terminal</p>
+<div class="copy"><span class="pr">$</span><code id="c1">claude plugin marketplace add virajrungta/viaduct</code><button type="button" data-for="c1">Copy</button></div>
+<div class="copy"><span class="pr">$</span><code id="c2">claude plugin install viaduct@viaduct</code><button type="button" data-for="c2">Copy</button></div>
+</div>
+<div class="os-pane" data-os="win" hidden>
+<p class="step">1. KiCad 9, Java and Git, with winget</p>
+<div class="copy"><span class="pr">&gt;</span><code id="w0">winget install KiCad.KiCad; winget install EclipseAdoptium.Temurin.21.JDK; winget install Git.Git</code><button type="button" data-for="w0">Copy</button></div>
+<p class="step">2. Viaduct, in a new PowerShell window</p>
+<div class="copy"><span class="pr">&gt;</span><code id="w1">claude plugin marketplace add virajrungta/viaduct</code><button type="button" data-for="w1">Copy</button></div>
+<div class="copy"><span class="pr">&gt;</span><code id="w2">claude plugin install viaduct@viaduct</code><button type="button" data-for="w2">Copy</button></div>
+</div>
+</div>
+<p class="dev-note"><b>280+ people</b> have added Viaduct this way. Needs Claude Code; step 1 installs KiCad 9 and Java 21+ (skip it if you have them). In the desktop app: Code tab, +, Plugins, Add plugin, marketplace <code>virajrungta/viaduct</code>.</p>
+</div>
+</div>
+
+<h3 class="h3 flow-title">From an idea to a board. <span class="run">The loop Claude runs, with a fix step wherever a check fails.</span></h3>
+<div class="flow" aria-label="The Viaduct pipeline">
+<span>Idea</span><i></i><span>Requirements</span><i></i><span>Parts and circuit</span><i></i><span class="hub">Design spec</span><i></i><span>kipcb check</span><i></i><span>Build</span><i></i><span>Renders</span><i></i><span>Route</span><i></i><span>DRC and noise</span><i></i><span class="end">fab/</span>
+</div>
+
+<figure class="player">
+<video src="video/viaduct-demo.mp4" poster="video/viaduct-demo-poster.jpg" controls muted playsinline preload="metadata" width="1280" height="720" aria-label="Viaduct demo video"></video>
+<figcaption>The demo: a board described in one sentence, then designed, routed, checked and ready to order. Sound on for the voiceover.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- Stripe's three-up with bold lead-ins -->
+<section class="section" id="commands">
+<div class="container">
+<h2 class="h2 h2-sm">Four commands in Claude Code.</h2>
+<div class="four">
+<div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><p><b>/viaduct:design.</b> The whole workflow, from an idea to manufacturing files.</p><a class="link arr" href="docs/getting-started.html">Getting started</a></div>
+<div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4668 7.3039c-.472.0238-.8477.4142-.8477.8906 0 .4918.3994.8906.8926.8906.4933 0 .8926-.3988.8926-.8906 0-.4918-.3993-.8906-.8926-.8906-.0154 0-.0297-.0008-.0449 0zM.25 8.0109c-.1394 0-.25.1214-.25.254v8.1777c0 .1325.1106.2539.25.2539h8.5215c.1394 0 .248-.1214.248-.254V8.2649c0-.1327-.1083-.2539-.248-.2539h-.2598c.011.0595.0176.121.0176.1836 0 .0605-.0054.1201-.0156.1777h.1445v7.963H.3613v-7.963h6.1485a1.0179 1.0179 0 0 1-.0157-.1777c0-.0628.0066-.1238.0176-.1836zm.2617.5117v7.664h7.9961v-7.664h-.0332a1.025 1.025 0 0 1-.4883.5703.8482.8482 0 0 1-.4746.1426.8483.8483 0 0 1-.4746-.1426 1.025 1.025 0 0 1-.4883-.5703zm21.5606.252c.0966.1084.1562.2266.1797.3555.0116.0615.0175.1992.0175.4101v1.664c-.2753-.2606-.6554-.3906-1.1386-.3906-.3662 0-.6896.1007-.9707.3028-.5946.4276-.8926 1.2249-.8926 2.3906 0 .3515.0469.67.1406.957.1347.41.3487.7335.6387.9707.3075.252.669.379 1.0879.379.495 0 .9034-.1574 1.2226-.4708v.373H24c-.1347-.1492-.2012-.4072-.2012-.7733v-6.168Zm-9.6328.2988c-.785 0-1.463.2873-2.0372.8613-.6209.621-.9316 1.4593-.9316 2.5137 0 .9402.253 1.7238.7598 2.3535.5447.6795 1.2746 1.0196 2.1914 1.0196.577 0 1.0987-.131 1.5644-.3946.2636-.1494.414-.22.4492-.211l-.7304-1.1952c-.3456.3807-.7404.5703-1.1856.5703-.249 0-.4834-.0782-.703-.2363-.4717-.3398-.7071-.9749-.7071-1.9063 0-.328.0322-.628.0996-.9004.205-.8318.6447-1.248 1.3183-1.248.4306 0 .7755.1641 1.0332.4922l.7872-1.1426c-.085-.009-.1964-.0508-.334-.127-.536-.2987-1.0617-.4492-1.5742-.4492zM.5605 9.175H2.625c-.164.164-.2461.4474-.246.8515v1.6133l1.2616-1.5957c.2578-.325.3867-.5674.3867-.7285 0-.0585-.0088-.1054-.0234-.1406h2.2012c-.167.0937-.375.2901-.627.5918-.0673.079-.1856.2247-.3554.4355L3.5703 12.259l1.9727 2.7148c.12.164.2725.3497.457.5547.0498.0527.1211.1144.2148.1875H3.957a.7156.7156 0 0 0 .0254-.1797c0-.1611-.1114-.3946-.334-.6992L2.379 13.1066v1.754c0 .407.082.6914.2461.8554H.5605c.1143-.1142.1866-.2442.2188-.3906.0175-.082.0273-.2355.0273-.461v-4.8379c0-.2255-.0098-.3789-.0273-.4609-.0322-.1464-.1045-.2764-.2188-.3906zm16.2032 1.6386c-.2373 0-.4561.0195-.6582.0605l-.5977.1504c-.2812.0703-.4717.1055-.5683.1055l.4355 1.0488c.41-.2167.8019-.3242 1.1738-.3242.4364 0 .6543.2511.6543.752-.2167-.0116-.3691-.0176-.457-.0176-.618 0-1.0987.083-1.4414.25-.5946.29-.8906.7384-.8906 1.3476 0 .2666.0469.506.1406.7168.1318.2959.3409.5244.6308.6856.2754.1522.5831.2276.92.2246.4745-.006.8623-.1632 1.164-.4707v.373h1.6387c-.0996-.1083-.1621-.2276-.1855-.3594-.0117-.0644-.0176-.2031-.0176-.414V12.794c0-.4305-.0587-.791-.1758-1.084-.2402-.5974-.8284-.8964-1.7656-.8964zm-10.211.0957h1.7266v4.0332c0 .211.0059.3497.0176.4141.0234.1318.086.251.1855.3594H6.5488c.0996-.1083.1602-.2276.1836-.3594.0117-.0644.0176-.2032.0176-.414V11.675c0-.2109-.0059-.3467-.0176-.4082-.0234-.1289-.083-.249-.1797-.3574zM21.623 11.929c.2373 0 .4532.082.6465.246v2.1934c-.2284.1845-.4668.2754-.7129.2754-.4715 0-.707-.4025-.707-1.211 0-1.0016.258-1.5038.7734-1.5038zm-4.793 1.6484c.123 0 .2403.009.3516.0293v.7617c-.1464.252-.38.377-.6992.377-.1728 0-.3154-.046-.4297-.1367-.126-.0996-.1894-.2315-.1894-.3985 0-.2226.1114-.3906.334-.502.1757-.0878.3867-.1308.6328-.1308z"/></svg></span><p><b>/viaduct:review.</b> Reviews any KiCad project and returns a prioritized list of fixes.</p><a class="link arr" href="docs/how-it-works.html">How it works</a></div>
+<div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><p><b>/viaduct:inquiry.</b> Answers PCB questions, or gives quick feedback on a schematic, board or Gerbers.</p><a class="link arr" href="docs/troubleshooting.html">Troubleshooting</a></div>
+<div><span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4668 7.3039c-.472.0238-.8477.4142-.8477.8906 0 .4918.3994.8906.8926.8906.4933 0 .8926-.3988.8926-.8906 0-.4918-.3993-.8906-.8926-.8906-.0154 0-.0297-.0008-.0449 0zM.25 8.0109c-.1394 0-.25.1214-.25.254v8.1777c0 .1325.1106.2539.25.2539h8.5215c.1394 0 .248-.1214.248-.254V8.2649c0-.1327-.1083-.2539-.248-.2539h-.2598c.011.0595.0176.121.0176.1836 0 .0605-.0054.1201-.0156.1777h.1445v7.963H.3613v-7.963h6.1485a1.0179 1.0179 0 0 1-.0157-.1777c0-.0628.0066-.1238.0176-.1836zm.2617.5117v7.664h7.9961v-7.664h-.0332a1.025 1.025 0 0 1-.4883.5703.8482.8482 0 0 1-.4746.1426.8483.8483 0 0 1-.4746-.1426 1.025 1.025 0 0 1-.4883-.5703zm21.5606.252c.0966.1084.1562.2266.1797.3555.0116.0615.0175.1992.0175.4101v1.664c-.2753-.2606-.6554-.3906-1.1386-.3906-.3662 0-.6896.1007-.9707.3028-.5946.4276-.8926 1.2249-.8926 2.3906 0 .3515.0469.67.1406.957.1347.41.3487.7335.6387.9707.3075.252.669.379 1.0879.379.495 0 .9034-.1574 1.2226-.4708v.373H24c-.1347-.1492-.2012-.4072-.2012-.7733v-6.168Zm-9.6328.2988c-.785 0-1.463.2873-2.0372.8613-.6209.621-.9316 1.4593-.9316 2.5137 0 .9402.253 1.7238.7598 2.3535.5447.6795 1.2746 1.0196 2.1914 1.0196.577 0 1.0987-.131 1.5644-.3946.2636-.1494.414-.22.4492-.211l-.7304-1.1952c-.3456.3807-.7404.5703-1.1856.5703-.249 0-.4834-.0782-.703-.2363-.4717-.3398-.7071-.9749-.7071-1.9063 0-.328.0322-.628.0996-.9004.205-.8318.6447-1.248 1.3183-1.248.4306 0 .7755.1641 1.0332.4922l.7872-1.1426c-.085-.009-.1964-.0508-.334-.127-.536-.2987-1.0617-.4492-1.5742-.4492zM.5605 9.175H2.625c-.164.164-.2461.4474-.246.8515v1.6133l1.2616-1.5957c.2578-.325.3867-.5674.3867-.7285 0-.0585-.0088-.1054-.0234-.1406h2.2012c-.167.0937-.375.2901-.627.5918-.0673.079-.1856.2247-.3554.4355L3.5703 12.259l1.9727 2.7148c.12.164.2725.3497.457.5547.0498.0527.1211.1144.2148.1875H3.957a.7156.7156 0 0 0 .0254-.1797c0-.1611-.1114-.3946-.334-.6992L2.379 13.1066v1.754c0 .407.082.6914.2461.8554H.5605c.1143-.1142.1866-.2442.2188-.3906.0175-.082.0273-.2355.0273-.461v-4.8379c0-.2255-.0098-.3789-.0273-.4609-.0322-.1464-.1045-.2764-.2188-.3906zm16.2032 1.6386c-.2373 0-.4561.0195-.6582.0605l-.5977.1504c-.2812.0703-.4717.1055-.5683.1055l.4355 1.0488c.41-.2167.8019-.3242 1.1738-.3242.4364 0 .6543.2511.6543.752-.2167-.0116-.3691-.0176-.457-.0176-.618 0-1.0987.083-1.4414.25-.5946.29-.8906.7384-.8906 1.3476 0 .2666.0469.506.1406.7168.1318.2959.3409.5244.6308.6856.2754.1522.5831.2276.92.2246.4745-.006.8623-.1632 1.164-.4707v.373h1.6387c-.0996-.1083-.1621-.2276-.1855-.3594-.0117-.0644-.0176-.2031-.0176-.414V12.794c0-.4305-.0587-.791-.1758-1.084-.2402-.5974-.8284-.8964-1.7656-.8964zm-10.211.0957h1.7266v4.0332c0 .211.0059.3497.0176.4141.0234.1318.086.251.1855.3594H6.5488c.0996-.1083.1602-.2276.1836-.3594.0117-.0644.0176-.2032.0176-.414V11.675c0-.2109-.0059-.3467-.0176-.4082-.0234-.1289-.083-.249-.1797-.3574zM21.623 11.929c.2373 0 .4532.082.6465.246v2.1934c-.2284.1845-.4668.2754-.7129.2754-.4715 0-.707-.4025-.707-1.211 0-1.0016.258-1.5038.7734-1.5038zm-4.793 1.6484c.123 0 .2403.009.3516.0293v.7617c-.1464.252-.38.377-.6992.377-.1728 0-.3154-.046-.4297-.1367-.126-.0996-.1894-.2315-.1894-.3985 0-.2226.1114-.3906.334-.502.1757-.0878.3867-.1308.6328-.1308z"/></svg></span><p><b>/viaduct:fab.</b> Gerbers, BOM, pick-and-place and an ordering checklist.</p><a class="link arr" href="docs/cli.html">CLI reference</a></div>
+</div>
+</div>
+</section>
+
+<!-- changelog -->
+<section class="section soft" id="changelog">
+<div class="container two">
+<div><h2 class="h2">What's new. <span class="run">34 releases so far, and auto-update is one switch away.</span></h2>
+<p style="margin-top:20px"><a class="link arr" href="https://github.com/virajrungta/viaduct/blob/main/plugin/CHANGELOG.md">Every release</a></p></div>
+<div class="rel">
+<div class="row tight"><h3 class="h3"><a href="https://github.com/virajrungta/viaduct/releases/tag/v3.1.2">V3.1.2</a></h3><p class="meta">Releases stop on a failed plugin check.<span class="date">2026-12-10</span></p></div>
+<div class="row tight"><h3 class="h3"><a href="https://github.com/virajrungta/viaduct/releases/tag/v3.1.1">V3.1.1</a></h3><p class="meta">Viaduct 3.1.1: 62% fewer tokens per design than V3.1, and boards that come out DRC-clean<span class="date">2026-12-10</span></p></div>
+<div class="row tight"><h3 class="h3"><a href="https://github.com/virajrungta/viaduct/releases/tag/v3.1">V3.1</a></h3><p class="meta">Viaduct 3.1: boards finish routing themselves, and every board becomes a clip you can share<span class="date">2026-12-09</span></p></div>
+<div class="row tight"><h3 class="h3"><a href="https://github.com/virajrungta/viaduct/releases/tag/v3.0.1">V3.0.1</a></h3><p class="meta">The Claude-directory edition verifies the engine it downloads.<span class="date">2026-12-03</span></p></div>
+</div>
+</div>
+</section>
+
+<!-- Stripe's closing CTA -->
+<section class="section cta">
+<div class="container two">
+<div><h2 class="h2">Join the 280+ people designing boards with Viaduct.</h2>
+<p class="side" style="margin-top:14px">Free and open source under the MIT license. Install it in two commands and describe your first board.</p>
+<div class="actions"><a class="btn arr" href="#install">Install for Claude Code</a><a class="btn ghost arr" href="docs/getting-started.html">Read the guide</a></div></div>
+<div class="cta-cols">
+<div><b>Your boards stay yours</b><p>Projects and manufacturing files are written to your own disk.</p></div>
+<div><b>Edit anything</b><p>Every step is a normal KiCad 9 project you can open and change.</p></div>
+</div>
+</div>
+</section>
+</main>
+<div class="notes"><div class="container">
+<p>Background scenes are from impulse-link and The Outlander on itch.io, the same scenes as QuantTrain. Board renders, the schematic and the terminal output are real Viaduct output from the plugin's test boards.</p>
+<p>Viaduct is an independent project, not made by Anthropic or KiCad. Check every board before you order it.</p>
+</div></div>
+<footer><div class="container">
+<div class="cols">
+<div><a class="brand" href="index.html" aria-label="Viaduct"><img src="logo.svg" alt="" width="24" height="24"><b>Viaduct</b></a>
+<p style="margin-top:14px;max-width:22rem">PCB design for Claude Code. Open source under the MIT license.</p></div>
+<div><h4>Viaduct</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#examples">Examples</a></li><li><a href="index.html#install">Install</a></li><li><a href="usage.html">Usage</a></li></ul></div>
+<div><h4>Docs</h4><ul><li><a href="docs/getting-started.html">Getting started</a></li><li><a href="docs/how-it-works.html">How it works</a></li><li><a href="docs/cli.html">CLI reference</a></li><li><a href="docs/troubleshooting.html">Troubleshooting</a></li></ul></div>
+<div><h4>Project</h4><ul><li><a href="https://github.com/virajrungta/viaduct">GitHub</a></li><li><a href="https://github.com/virajrungta/viaduct/releases">Releases</a></li><li><a href="https://github.com/virajrungta/viaduct/issues">Report an issue</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+</div>
+<p style="margin-top:36px">&copy; <span data-year>2026</span> Viaduct. MIT license.</p>
+</div></footer>
+<script src="js/kit.js?v=d10d60a2"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  /* copy buttons */
+  document.querySelectorAll(".copy button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.dataset.for);
+      function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); }
+      function sel() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+      try { navigator.clipboard.writeText(el.textContent).then(done, sel); } catch (e) { sel(); }
+    });
+  });
+  /* install box: macOS / Windows tabs, preset from the visitor's system */
+  var osTabs = document.querySelectorAll(".os-box .tabs button");
+  function setOS(os) {
+    osTabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.os === os ? "true" : "false"); });
+    document.querySelectorAll(".os-pane").forEach(function (p) { p.hidden = p.dataset.os !== os; });
+  }
+  osTabs.forEach(function (t) { t.addEventListener("click", function () { setOS(t.dataset.os); }); });
+  if (osTabs.length && /Windows/i.test(navigator.userAgent)) setOS("win");
+  /* scenes: day, sunset or night (as on QuantTrain) */
+  var SCENES = {
+    home: { day: "transit_01_train_day", sunset: "station_dusk", night: "bg_night_01" },
+    band: { day: "transit_08_ropeway_day", sunset: "japanese_background_3", night: "bg_night_10" }
+  };
+  var imgs = [].slice.call(document.querySelectorAll("img[data-scene]"));
+  imgs.forEach(function (img) { img.addEventListener("load", function () { img.classList.remove("swap"); }); });
+  function paint(img) {
+    var set = SCENES[img.dataset.scene]; if (!set) return;
+    var src = (img.dataset.root || "") + "img/bg/" + set[root.dataset.phase] + ".webp";
+    if (img.getAttribute("src") === src) return;
+    if (!img.getAttribute("src")) { img.src = src; return; }
+    img.classList.add("swap"); setTimeout(function () { img.src = src; }, 220);
+  }
+  var buttons = document.querySelectorAll("button[data-phase]");
+  function setPhase(p, save) {
+    root.dataset.phase = p;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.phase === p ? "true" : "false"); });
+    if (save) try { localStorage.setItem("viaduct-scene", p); } catch (e) {}
+    imgs.forEach(paint);
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { setPhase(b.dataset.phase, true); }); });
+  setPhase(["day", "sunset", "night"].indexOf(root.dataset.phase) < 0 ? "day" : root.dataset.phase);
+})();
+</script>
+</body>
+</html>
